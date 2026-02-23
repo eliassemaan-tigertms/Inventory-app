@@ -1,0 +1,10 @@
+Options -Indexes
+RewriteEngine On
+
+# Serve existing files/dirs normally
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# SPA fallback: serve index.html for all other paths
+RewriteRule ^ index.html [L]

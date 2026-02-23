@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InventoryPro</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!--  SIDEBAR                                                                   -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <span class="material-icons sidebar-logo-icon">inventory_2</span>
+    <span class="sidebar-title">InventoryPro</span>
+    <button class="btn-icon sidebar-close" id="sidebarClose" aria-label="Close menu">
+      <span class="material-icons">close</span>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#/dashboard" class="nav-item" data-page="dashboard">
+      <span class="material-icons">dashboard</span>
+      <span>Dashboard</span>
+    </a>
+    <a href="#/inventory" class="nav-item" data-page="inventory">
+      <span class="material-icons">inventory</span>
+      <span>Inventory</span>
+    </a>
+    <a href="#/categories" class="nav-item" data-page="categories">
+      <span class="material-icons">category</span>
+      <span>Categories</span>
+    </a>
+    <a href="#/ai" class="nav-item" data-page="ai">
+      <span class="material-icons">psychology</span>
+      <span>AI Insights</span>
+      <span class="nav-badge">AI</span>
+    </a>
+    <a href="#/activity" class="nav-item" data-page="activity">
+      <span class="material-icons">history</span>
+      <span>Activity Log</span>
+    </a>
+    <a href="#/users" class="nav-item admin-only" data-page="users" style="display:none">
+      <span class="material-icons">manage_accounts</span>
+      <span>Users</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-info" id="sidebarUser">
+      <span class="material-icons">account_circle</span>
+      <div>
+        <div class="user-name" id="sidebarUsername">Loading...</div>
+        <div class="user-role" id="sidebarRole"></div>
+      </div>
+    </div>
+    <button class="btn-icon logout-btn" id="logoutBtn" title="Logout">
+      <span class="material-icons">logout</span>
+    </button>
+  </div>
+</aside>
+
+<!-- Overlay for mobile sidebar -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!--  MAIN                                                                      -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="main-wrapper">
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <button class="btn-icon menu-toggle" id="menuToggle" aria-label="Toggle menu">
+      <span class="material-icons">menu</span>
+    </button>
+
+    <div class="topbar-search">
+      <span class="material-icons search-icon">search</span>
+      <input type="text" id="globalSearch" placeholder="Smart search inventory... (AI)" autocomplete="off" />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="btn-icon" id="themeToggle" title="Toggle theme">
+        <span class="material-icons" id="themeIcon">dark_mode</span>
+      </button>
+      <div class="topbar-user">
+        <span class="material-icons">account_circle</span>
+        <span id="topbarUsername">...</span>
+        <span class="role-badge" id="topbarRole"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Content -->
+  <main class="page-content" id="pageContent">
+    <div class="loading-screen">
+      <span class="material-icons spin" style="font-size:48px;color:var(--accent)">sync</span>
+      <p>Loading...</p>
+    </div>
+  </main>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!--  GLOBAL MODAL                                                              -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">Modal</h2>
+      <button class="btn-icon" id="modalClose" aria-label="Close">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!--  SCRIPTS                                                                   -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<script src="./js/config.js"></script>
+<script src="./js/api.js"></script>
+<script src="./js/components/toast.js"></script>
+<script src="./js/components/modal.js"></script>
+<script src="./js/pages/dashboard.js"></script>
+<script src="./js/pages/inventory.js"></script>
+<script src="./js/pages/categories.js"></script>
+<script src="./js/pages/ai-insights.js"></script>
+<script src="./js/pages/activity.js"></script>
+<script src="./js/pages/users.js"></script>
+<script src="./js/app.js"></script>
+
+</body>
+</html>

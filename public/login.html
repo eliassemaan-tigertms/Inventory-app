@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — InventoryPro</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+</head>
+<body class="auth-body">
+
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span class="material-icons logo-icon">inventory_2</span>
+        <h1>InventoryPro</h1>
+        <p>Smart Inventory Management</p>
+      </div>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-icon-wrap">
+            <span class="material-icons input-icon">person</span>
+            <input type="text" id="username" name="username" placeholder="Enter your username" autocomplete="username" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-icon-wrap">
+            <span class="material-icons input-icon">lock</span>
+            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required />
+            <button type="button" class="btn-toggle-pass" onclick="togglePassword()">
+              <span class="material-icons" id="eyeIcon">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="loginError" class="alert alert-danger" style="display:none"></div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+          <span class="material-icons">login</span>
+          Sign In
+        </button>
+      </form>
+
+      <div class="demo-credentials">
+        <p class="demo-title">Demo Accounts</p>
+        <div class="demo-accounts">
+          <button class="demo-btn" onclick="fillCredentials('admin','admin123')">
+            <span class="role-badge admin">Admin</span>
+            admin / admin123
+          </button>
+          <button class="demo-btn" onclick="fillCredentials('manager','manager123')">
+            <span class="role-badge manager">Manager</span>
+            manager / manager123
+          </button>
+          <button class="demo-btn" onclick="fillCredentials('viewer','viewer123')">
+            <span class="role-badge viewer">Viewer</span>
+            viewer / viewer123
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Detect base path from current URL: strip /public/login.html
+    const _p   = window.location.pathname;
+    const _idx = _p.indexOf('/public');
+    const _base = _idx >= 0 ? _p.substring(0, _idx) : '';
+    const API_BASE = _base + '/api';
+    const HOME_URL = _base + '/public/index.html';
+
+    // Redirect if already logged in
+    if (localStorage.getItem('auth_token')) {
+      window.location.href = HOME_URL;
+    }
+
+    function fillCredentials(user, pass) {
+      document.getElementById('username').value = user;
+      document.getElementById('password').value = pass;
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('password');
+      const icon  = document.getElementById('eyeIcon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn      = document.getElementById('loginBtn');
+      const error    = document.getElementById('loginError');
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!username || !password) {
+        error.textContent = 'Please enter username and password.';
+        error.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="material-icons spin">sync</span> Signing in...';
+      error.style.display = 'none';
+
+      try {
+        const res  = await fetch(API_BASE + '/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          localStorage.setItem('auth_token', data.data.token);
+          localStorage.setItem('auth_user',  JSON.stringify(data.data));
+          window.location.href = HOME_URL;
+        } else {
+          error.textContent   = data.message || 'Login failed';
+          error.style.display = 'block';
+        }
+      } catch (err) {
+        error.textContent   = 'Cannot connect to server. Make sure the PHP server is running.';
+        error.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span class="material-icons">login</span> Sign In';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+Options -Indexes
+RewriteEngine On
+
+# Allow direct file access (php files, etc.)
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Route /api/* to api.php (works in any subdirectory)
+RewriteRule ^api(/.*)?$ api.php [QSA,L]
+
+# Serve frontend HTML/CSS/JS from public/
+RewriteRule ^$              public/index.html [L]
+RewriteRule ^login\.html$   public/login.html [L]
+RewriteRule ^(css|js)(/.+)$ public/$1$2       [L]
+
+# SPA fallback — all other paths serve index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ public/index.html [L]
